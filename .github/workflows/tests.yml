@@ -1,17 +1,12 @@
 name: pVACtools tests
 
-on:
-  push:
-    branches: [ master, staging, hotfix ]
-  pull_request:
-    types: [opened, synchronize, edited, reopened]
-    branches: [ master, staging, hotfix]
+on: push
 
 jobs:
   run_tests:
     name: "Test pVACtools in various Python versions"
 
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     strategy:
       matrix:
         python-version: ['3.7', '3.8', '3.9', '3.10', '3.11']
@@ -53,7 +48,8 @@ jobs:
       - name: Run tests
         env:
           TEST_FLAG: 1
-        run: coverage run --source=pvactools.lib,pvactools.tools -m unittest discover -v -s tests
+        run: coverage run --source=pvactools.lib,pvactools.tools -m unittest 
+          discover -v -s tests
       - name: Coveralls
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
